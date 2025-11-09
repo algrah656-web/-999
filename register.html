@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب – بهاء أكاديمي</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h1>إنشاء حساب جديد</h1>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="الاسم الكامل" required />
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required />
+      <input type="password" id="password" placeholder="كلمة المرور" required />
+      <button type="submit">إنشاء الحساب</button>
+      <p>لديك حساب؟ <a href="login.html">تسجيل الدخول</a></p>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzNFNk3XTMXybYEKdc9sr1dSOSNsRqF871LRUWca-kSKYtz0RftmWjnDgF6jJBKRXMC/exec";
+
+    const registerForm = document.getElementById("registerForm");
+    const messageDiv = document.getElementById("message");
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!name || !email || !password) {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "جميع الحقول مطلوبة.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=register&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`);
+        const result = await res.json();
+
+        if (result.success) {
+          messageDiv.style.color = "green";
+          messageDiv.textContent = "تم إنشاء الحساب بنجاح! جاري التحويل...";
+          setTimeout(() => { window.location.href = "index.html"; }, 2000);
+        } else {
+          messageDiv.style.color = "red";
+          messageDiv.textContent = result.message || "حدث خطأ.";
+        }
+      } catch (err) {
+        console.error(err);
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "خطأ في الاتصال، حاول مجددًا.";
+      }
+    });
+  </script>
+</body>
+</html>

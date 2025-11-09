@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول – بهاء أكاديمي</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h1>تسجيل الدخول</h1>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required />
+      <input type="password" id="password" placeholder="كلمة المرور" required />
+      <button type="submit">تسجيل الدخول</button>
+      <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب</a></p>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzNFNk3XTMXybYEKdc9sr1dSOSNsRqF871LRUWca-kSKYtz0RftmWjnDgF6jJBKRXMC/exec";
+
+    const loginForm = document.getElementById("loginForm");
+    const messageDiv = document.getElementById("message");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=login&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`);
+        const result = await res.json();
+
+        if (result.success) {
+          messageDiv.style.color = "green";
+          messageDiv.textContent = `مرحباً ${result.name}! جاري التحويل إلى الصفحة الرئيسية...`;
+          setTimeout(() => { window.location.href = "index.html"; }, 2000);
+        } else {
+          messageDiv.style.color = "red";
+          messageDiv.textContent = result.message || "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        }
+      } catch (err) {
+        console.error(err);
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "خطأ في الاتصال، حاول مجددًا.";
+      }
+    });
+  </script>
+</body>
+</html>

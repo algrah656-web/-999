@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تعلم أساسيات البرمجة - بهاء أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #f9fafc;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f9de8, #7fd1f5);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      opacity: 0.9;
+    }
+
+    .lesson-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 2rem;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .lesson {
+      display: none;
+    }
+
+    .lesson.active {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .lesson h2 {
+      color: #2b72d6;
+      margin-bottom: 1rem;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    button {
+      background: linear-gradient(90deg, #4f9de8, #7fd1f5);
+      border: none;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      margin: 0 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #2b72d6, #4f9de8);
+    }
+
+    .back-home {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .back-home a {
+      color: #2b72d6;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📘 تعلم أساسيات البرمجة</h1>
+    <p>ابدأ رحلتك البرمجية من الصفر بخطوات واضحة وبأسلوب ممتع.</p>
+  </header>
+
+  <div class="lesson-container">
+    <div class="lesson active">
+      <h2>الدرس 1: ما هي البرمجة؟</h2>
+      <p>البرمجة هي عملية كتابة تعليمات بلغة يفهمها الحاسوب ليقوم بتنفيذ أوامر محددة. البرمجة تشبه التحدث مع الحاسوب!</p>
+    </div>
+
+    <div class="lesson">
+      <h2>الدرس 2: كيف يفكر المبرمج؟</h2>
+      <p>يفكر المبرمج بطريقة منطقية ومنظمة، فيحلل المشكلة إلى خطوات صغيرة سهلة التنفيذ.</p>
+    </div>
+
+    <div class="lesson">
+      <h2>الدرس 3: ما هي لغات البرمجة؟</h2>
+      <p>هي لغات يستخدمها المبرمجون للتواصل مع الحاسوب مثل: Python، JavaScript، C++، وغيرها.</p>
+    </div>
+
+    <div class="lesson">
+      <h2>الدرس 4: أول برنامج لك!</h2>
+      <p>ابدأ بكتابة جملة بسيطة مثل <code>print("مرحبا بالعالم!")</code> وشاهد النتيجة. تهانينا! كتبت أول كود لك!</p>
+    </div>
+
+    <div class="buttons">
+      <button id="prevBtn">السابق</button>
+      <button id="nextBtn">التالي</button>
+    </div>
+
+    <div class="back-home">
+      <a href="courses.html">🏠 الرجوع إلى صفحة الكورسات</a>
+    </div>
+  </div>
+
+  <script>
+    const lessons = document.querySelectorAll('.lesson');
+    let index = 0;
+
+    const showLesson = (i) => {
+      lessons.forEach((lesson, idx) => {
+        lesson.classList.toggle('active', idx === i);
+      });
+    };
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (index < lessons.length - 1) index++;
+      showLesson(index);
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (index > 0) index--;
+      showLesson(index);
+    });
+  </script>
+
+</body>
+</html>

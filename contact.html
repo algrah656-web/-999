@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا</title>
+<style>
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .contact-container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .contact-container:hover {
+    transform: scale(1.02);
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 26px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: 0.3s;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  input:focus, textarea:focus {
+    border-color: #2575fc;
+    outline: none;
+    box-shadow: 0 0 5px rgba(37,117,252,0.3);
+  }
+
+  textarea {
+    height: 120px;
+    resize: none;
+  }
+
+  button {
+    width: 100%;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border: none;
+    padding: 14px;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    transform: translateY(-2px);
+  }
+
+  .success {
+    display: none;
+    color: #28a745;
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 16px;
+  }
+
+  .back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2575fc;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .back-btn:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<div class="contact-container">
+  <h2>تواصل معنا 📩</h2>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="الاسم الكامل" required>
+    <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+    <textarea id="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+    <button type="submit">إرسال الرسالة</button>
+    <p class="success" id="successMessage">✅ تم إرسال رسالتك بنجاح!</p>
+  </form>
+
+  <a href="index.html" class="back-btn">⬅ الرجوع إلى الصفحة الرئيسية</a>
+</div>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if(!name || !phone || !message) return alert("يرجى ملء جميع الحقول.");
+
+    fetch("https://script.google.com/macros/s/AKfycbxQrsOV90fmlTsQUF0iffiHi5iNHwCHamRsOM6rBOmMsX3Lr38V3p4WwJUJo-lu89KJ/exec", {
+      method: "POST",
+      body: new URLSearchParams({
+        action: "sendMessage",
+        name, phone, message
+      })
+    })
+    .then(res => res.text())
+    .then(text => {
+      document.getElementById("successMessage").style.display = "block";
+      document.getElementById("contactForm").reset();
+    })
+    .catch(err => alert("حدث خطأ أثناء الإرسال، حاول مرة أخرى."));
+  });
+</script>
+
+</body>
+</html>
